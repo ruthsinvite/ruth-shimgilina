@@ -1500,13 +1500,15 @@ We would be truly honored by your presence, blessings, and heartfelt wishes as w
       const audio = document.getElementById('bg-music');
       const toggle = document.getElementById('music-toggle');
       audio.src = CONFIG.musicFile;
+      audio.volume = 0.65;
 
       audio.addEventListener('error', () => {
         toggle.classList.remove('available');
       });
 
       toggle.classList.add('available');
-      toggle.addEventListener('click', () => {
+      toggle.addEventListener('click', (e) => {
+        e.stopPropagation();
         if (audio.paused) {
           audio.play().then(() => {
             toggle.classList.add('playing');
@@ -1516,6 +1518,23 @@ We would be truly honored by your presence, blessings, and heartfelt wishes as w
           toggle.classList.remove('playing');
         }
       });
+
+      // Best-effort load autoplay (usually blocked on iPhone, sometimes works on desktop)
+      audio.play().then(() => {
+        toggle.classList.add('playing');
+      }).catch(() => {});
+
+      // Start on the very first tap/click/key anywhere on the page
+      const unlockAudio = () => {
+        if (!audio.paused) return;
+        audio.play().then(() => {
+          toggle.classList.add('playing');
+        }).catch(() => {});
+      };
+
+      document.addEventListener('pointerdown', unlockAudio, { once: true, passive: true });
+      document.addEventListener('keydown', unlockAudio, { once: true });
+    }
     }
 
     /* ==========================================================================
