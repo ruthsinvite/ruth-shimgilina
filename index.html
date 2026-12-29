@@ -1,0 +1,1859 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>የሩት ሽምግልና | Ruth Debebe's Shimglna</title>
+
+  <!-- Google Fonts: Great Vibes (Script), Cormorant Garamond (English Serif), Noto Serif/Sans Ethiopic (Amharic) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Great+Vibes&family=Noto+Sans+Ethiopic:wght@300;400;500;600&family=Noto+Serif+Ethiopic:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS — Traditional Ethiopian Shimglna (Shema Cream, Heritage Green, Gold & Crimson)
+       ========================================================================== */
+    :root {
+      --mocha-deep: #143016;     /* Deep Heritage Forest Green */
+      --mocha: #1E4620;          /* Heritage Forest Green */
+      --mocha-soft: #4F3A2C;     /* Warm Earth Brown for legible secondary text */
+      --nude-dark: #D5C3A1;      /* Warm Woven Cotton */
+      --nude-light: #F4EDE0;     /* Shema Cream */
+      --gold: #C89B3C;           /* Royal Antique Gold */
+      --gold-soft: #E2C275;      /* Soft Woven Gold */
+      --crimson: #7A1E1E;        /* Subtle Traditional Crimson Accent */
+      --ivory: #FBF7EE;          /* Handwoven Cotton Cream */
+
+      --font-script: 'Great Vibes', cursive;
+      --font-en: 'Cormorant Garamond', Georgia, serif;
+      --font-am-serif: 'Noto Serif Ethiopic', Georgia, serif;
+      --font-am-sans: 'Noto Sans Ethiopic', system-ui, sans-serif;
+
+      --shadow-luxury: 0 22px 55px rgba(13, 30, 14, 0.45);
+      --shadow-card: 0 14px 36px rgba(20, 48, 22, 0.14);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+    }
+
+    /* Authentic Multi-Band Saba Tilet (ሳባ ጥልፍ) Woven Ethiopian Embroidery Borders */
+    .tibeb-border {
+      height: 22px;
+      width: 100%;
+      background-color: var(--ivory);
+      background-image:
+        linear-gradient(180deg, var(--gold) 0 2px, var(--crimson) 2px 5px, transparent 5px),
+        linear-gradient(0deg, var(--gold) 0 2px, var(--mocha) 2px 5px, transparent 5px),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='22' viewBox='0 0 64 22'%3E%3Crect width='64' height='22' fill='%23FBF7EE'/%3E%3Cpath d='M0 6h64M0 16h64' stroke='%23C89B3C' stroke-width='1.2'/%3E%3Cpath d='M0 11L8 6l8 5-8 5-8-5zm16 0l8-5 8 5-8 5-8-5zm16 0l8-5 8 5-8 5-8-5zm16 0l8-5 8 5-8 5-8-5z' fill='none' stroke='%237A1E1E' stroke-width='1.4'/%3E%3Cpath d='M8 8.5L10.5 11 8 13.5 5.5 11zm16 0L26.5 11 24 13.5 21.5 11zm16 0L42.5 11 40 13.5 37.5 11zm16 0L58.5 11 56 13.5 53.5 11z' fill='%231E4620'/%3E%3Ccircle cx='16' cy='11' r='1.6' fill='%23C89B3C'/%3E%3Ccircle cx='32' cy='11' r='1.6' fill='%23C89B3C'/%3E%3Ccircle cx='48' cy='11' r='1.6' fill='%23C89B3C'/%3E%3Ccircle cx='64' cy='11' r='1.6' fill='%23C89B3C'/%3E%3C/svg%3E");
+      background-size: 100% 22px, 100% 22px, 64px 22px;
+      background-repeat: no-repeat, no-repeat, repeat-x;
+      border-top: 1px solid var(--gold);
+      border-bottom: 1px solid var(--gold);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    .tibeb-border-thin {
+      height: 12px;
+      width: 100%;
+      background-color: var(--ivory);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='12' viewBox='0 0 40 12'%3E%3Crect width='40' height='12' fill='%23FBF7EE'/%3E%3Cpath d='M0 2h40M0 10h40' stroke='%23C89B3C' stroke-width='1'/%3E%3Cpath d='M0 6l5-3.5L10 6l5-3.5L20 6l5-3.5L30 6l5-3.5L40 6' fill='none' stroke='%237A1E1E' stroke-width='1.2'/%3E%3Ccircle cx='10' cy='6' r='1.4' fill='%231E4620'/%3E%3Ccircle cx='20' cy='6' r='1.4' fill='%23C89B3C'/%3E%3Ccircle cx='30' cy='6' r='1.4' fill='%231E4620'/%3E%3C/svg%3E");
+      background-size: 40px 12px;
+      background-repeat: repeat-x;
+      border-bottom: 1px solid var(--gold);
+    }
+
+    /* Interactive Moving Seregela (ሰረገላ) Procession Layer behind green surfaces */
+    #seregela-layer {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: auto;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .seregela-scrim {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(200, 155, 60, 0.14) 0%, transparent 58%),
+        linear-gradient(180deg, rgba(16, 40, 18, 0.56) 0%, rgba(20, 48, 22, 0.72) 100%);
+    }
+
+    .seregela-track {
+      position: absolute;
+      inset: -18px;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .seregela-caravan {
+      position: absolute;
+      left: 0;
+      width: 240px;
+      height: 120px;
+      transform: translate3d(var(--x, -260px), 0, 0);
+      will-change: transform;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.35));
+    }
+
+    .seregela-caravan.row-1 { top: 10%; opacity: 0.44; --scale: 1.05; }
+    .seregela-caravan.row-2 { top: 46%; opacity: 0.34; --scale: 0.92; }
+    .seregela-caravan.row-3 { top: 77%; opacity: 0.4; --scale: 1.0; }
+
+    .seregela-body {
+      animation: seregelaBob 3.6s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
+
+    .seregela-caravan.boosted .seregela-body {
+      animation-duration: 1.1s;
+    }
+
+    .seregela-wheel {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: wheelSpin 8s linear infinite;
+    }
+
+    .seregela-caravan.boosted .seregela-wheel {
+      animation-duration: 2.2s;
+    }
+
+    @keyframes seregelaBob {
+      0%, 100% { transform: translateY(0px) rotate(-0.8deg); }
+      50% { transform: translateY(-5px) rotate(0.9deg); }
+    }
+
+    @keyframes wheelSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .seregela-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 1.25rem;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 65;
+      padding: 0.55rem 1.15rem;
+      border-radius: 999px;
+      border: 1px solid var(--gold-soft);
+      background: rgba(20, 48, 22, 0.94);
+      color: var(--gold-soft);
+      font-family: var(--font-am-sans);
+      font-size: 0.85rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+    }
+
+    .seregela-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      background-color: var(--mocha-deep);
+      color: var(--ivory);
+      font-family: var(--font-en);
+      line-height: 1.65;
+      overflow-x: hidden;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Respect reduced motion preferences */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Floating Gold Dust Background Canvas */
+    #gold-dust-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0.72;
+    }
+
+    /* Bilingual Text Utilities */
+    .am {
+      font-family: var(--font-am-serif);
+      display: block;
+      letter-spacing: 0.01em;
+    }
+
+    .am-sans {
+      font-family: var(--font-am-sans);
+      display: block;
+    }
+
+    .en {
+      font-family: var(--font-en);
+      display: block;
+      letter-spacing: 0.03em;
+    }
+
+    .script-name {
+      font-family: var(--font-script);
+      font-weight: 400;
+      line-height: 1.15;
+    }
+
+    /* Ornamental Gold Divider */
+    .gold-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 1.25rem auto;
+      width: 100%;
+      max-width: 320px;
+    }
+
+    .gold-divider::before,
+    .gold-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .gold-divider-diamond {
+      width: 8px;
+      height: 8px;
+      background: var(--gold);
+      transform: rotate(45deg);
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.6);
+      flex-shrink: 0;
+    }
+
+    /* Heart Monogram Crest SVG */
+    .crest-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .crest-svg {
+      width: 72px;
+      height: 72px;
+      filter: drop-shadow(0 6px 18px rgba(212, 175, 55, 0.25));
+    }
+
+    .crest-letter {
+      position: absolute;
+      top: 46%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: var(--font-script);
+      font-size: 2rem;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    /* Primary Luxury Button */
+    .btn-gold {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0.9rem 2.2rem;
+      border-radius: 999px;
+      border: 1px solid var(--gold-soft);
+      background: linear-gradient(135deg, var(--gold-soft) 0%, var(--gold) 55%, #b99124 100%);
+      color: var(--mocha-deep);
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 10px 28px rgba(212, 175, 55, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    }
+
+    .btn-gold:hover,
+    .btn-gold:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(212, 175, 55, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      filter: brightness(1.04);
+      outline: none;
+    }
+
+    .btn-gold:active {
+      transform: translateY(0);
+    }
+
+    .btn-gold .am {
+      font-size: 1rem;
+      line-height: 1.25;
+      font-weight: 700;
+    }
+
+    .btn-gold .en {
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 700;
+      opacity: 0.9;
+    }
+
+    /* ==========================================================================
+       2. STAGE 1 — Deep-Mocha Intro Screen
+       ========================================================================== */
+    .stage-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.5rem;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(200, 155, 60, 0.16) 0%, transparent 60%),
+        linear-gradient(160deg, rgba(30, 70, 32, 0.78) 0%, rgba(20, 48, 22, 0.9) 85%);
+      backdrop-filter: blur(1px);
+      transition: opacity 0.85s ease, visibility 0.85s ease;
+      text-align: center;
+    }
+
+    .stage-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .intro-card {
+      position: relative;
+      z-index: 2;
+      max-width: 480px;
+      width: 100%;
+      padding: 2.75rem 1.75rem;
+      border-radius: var(--radius-lg);
+      border: 2px solid var(--gold);
+      background: rgba(251, 247, 238, 0.97);
+      color: var(--mocha-deep);
+      box-shadow: var(--shadow-luxury);
+      overflow: hidden;
+    }
+
+    .intro-card .tibeb-border {
+      position: absolute;
+      left: 0;
+      right: 0;
+    }
+    .intro-card .tibeb-border.top { top: 0; }
+    .intro-card .tibeb-border.bottom { bottom: 0; }
+
+    .intro-welcome-am {
+      font-size: 1.05rem;
+      color: var(--crimson);
+      font-weight: 600;
+      margin-top: 1.25rem;
+    }
+
+    .intro-welcome-en {
+      font-size: 1rem;
+      color: var(--mocha-soft);
+      font-style: italic;
+      margin-top: 0.25rem;
+    }
+
+    .intro-title-script {
+      font-size: clamp(2.8rem, 8vw, 4rem);
+      color: var(--gold-soft);
+      margin-top: 0.75rem;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .intro-event-am {
+      font-size: clamp(1.55rem, 5vw, 2.05rem);
+      color: var(--mocha-deep);
+      font-weight: 700;
+      margin-top: 0.75rem;
+    }
+
+    .intro-event-en {
+      font-size: 0.98rem;
+      color: var(--mocha);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-top: 0.25rem;
+    }
+
+    .intro-cta {
+      margin-top: 2rem;
+    }
+
+    /* ==========================================================================
+       3. STAGE 2 — 3D Shema-Paper Envelope with Antique-Gold Wax Seal
+       ========================================================================== */
+    .envelope-stage {
+      z-index: 40;
+      perspective: 1200px;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: min(92vw, 380px);
+      height: 250px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 2rem;
+      cursor: pointer;
+    }
+
+    /* Golden light burst behind the rising card */
+    .envelope-glow {
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(232, 201, 130, 0.75) 0%, rgba(212, 175, 55, 0.22) 45%, transparent 72%);
+      opacity: 0;
+      transform: scale(0.6);
+      transition: opacity 0.9s ease, transform 1s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .envelope-wrapper.opened .envelope-glow {
+      opacity: 1;
+      transform: scale(1.35);
+    }
+
+    .envelope {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(145deg, var(--nude-light) 0%, var(--nude-dark) 100%);
+      border-radius: 8px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      transform-style: preserve-3d;
+      z-index: 2;
+    }
+
+    /* Rising Preview Card inside the envelope */
+    .envelope-card {
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      bottom: 8%;
+      height: 84%;
+      background: var(--ivory);
+      color: var(--mocha-deep);
+      border-radius: 10px;
+      border: 2px solid var(--gold);
+      box-shadow: 0 8px 24px rgba(20, 48, 22, 0.25);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      text-align: center;
+      z-index: 2;
+      overflow: hidden;
+      transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.35s, box-shadow 1s ease 0.35s;
+    }
+
+    .envelope-card .tibeb-border-thin {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+    }
+
+    .envelope-wrapper.opened .envelope-card {
+      transform: translateY(-112px);
+      box-shadow: 0 20px 42px rgba(24, 15, 11, 0.38);
+    }
+
+    .env-card-am {
+      font-size: 1.15rem;
+      color: var(--mocha);
+      font-weight: 700;
+      margin-top: 0.35rem;
+    }
+
+    .env-card-en {
+      font-size: 0.85rem;
+      color: var(--mocha-soft);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-top: 0.15rem;
+    }
+
+    /* Envelope Front Pocket Flaps */
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      border-radius: 8px;
+      overflow: hidden;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .envelope-pocket::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #dec6b2 0%, #c6a58a 100%);
+      clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
+      filter: drop-shadow(0 -2px 4px rgba(51, 35, 29, 0.12));
+    }
+
+    .envelope-pocket::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, #caa88c 0%, #e8d8c8 100%);
+      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+    }
+
+    /* Envelope Top Flap */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 58%;
+      background: linear-gradient(180deg, #efe2d5 0%, #d5b8a0 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transform: rotateX(0deg);
+      transition: transform 0.85s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 4;
+      filter: drop-shadow(0 6px 10px rgba(51, 35, 29, 0.2));
+    }
+
+    .envelope-wrapper.opened .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    /* Antique-Gold Wax Seal */
+    .wax-seal {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -32%);
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #f3df9f 0%, var(--gold) 55%, #9f7919 100%);
+      border: 2px solid rgba(255, 249, 240, 0.55);
+      box-shadow: 0 8px 20px rgba(51, 35, 29, 0.42), inset 0 2px 5px rgba(255, 255, 255, 0.5);
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.5s ease, opacity 0.45s ease;
+    }
+
+    .wax-seal:hover {
+      transform: translate(-50%, -32%) scale(1.07);
+    }
+
+    .envelope-wrapper.opened .wax-seal {
+      opacity: 0;
+      transform: translate(-50%, -32%) scale(1.45) rotate(18deg);
+      pointer-events: none;
+    }
+
+    .wax-seal-letter {
+      font-family: var(--font-script);
+      font-size: 2rem;
+      color: var(--mocha-deep);
+      line-height: 1;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    .envelope-hint {
+      position: relative;
+      z-index: 5;
+      text-align: center;
+      color: var(--nude-light);
+      margin-top: 0.75rem;
+    }
+
+    .envelope-hint .am {
+      font-size: 1rem;
+      color: var(--gold-soft);
+    }
+
+    .envelope-hint .en {
+      font-size: 0.9rem;
+      font-style: italic;
+      opacity: 0.9;
+    }
+
+    /* ==========================================================================
+       4. STAGE 3 — Main Invitation Page
+       ========================================================================== */
+    .main-invitation {
+      position: relative;
+      z-index: 5;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 1s ease, transform 1s ease;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .main-invitation.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* Ivory Invitation Sheet */
+    .invitation-sheet {
+      background:
+        radial-gradient(circle at top center, #fffdf9 0%, var(--ivory) 68%, var(--nude-light) 100%);
+      color: var(--mocha-deep);
+      border-radius: var(--radius-lg);
+      border: 2px solid var(--gold);
+      box-shadow: var(--shadow-luxury);
+      padding: 3.25rem 1.5rem 3.5rem;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .invitation-sheet .tibeb-border {
+      position: absolute;
+      left: 0;
+      right: 0;
+      z-index: 2;
+    }
+    .invitation-sheet .tibeb-border.top { top: 0; }
+    .invitation-sheet .tibeb-border.bottom { bottom: 0; }
+
+    /* Inner Fine Gold & Heritage Green Border Frame */
+    .invitation-sheet::before {
+      content: "";
+      position: absolute;
+      inset: 22px 12px;
+      border: 1px solid rgba(200, 155, 60, 0.55);
+      border-radius: 12px;
+      pointer-events: none;
+    }
+
+    @media (min-width: 640px) {
+      .invitation-sheet {
+        padding: 4rem 3rem 4.25rem;
+      }
+      .invitation-sheet::before {
+        inset: 24px 18px;
+      }
+    }
+
+    .sheet-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Hero Script Name & Titles */
+    .hero-script {
+      font-size: clamp(3.2rem, 11vw, 4.8rem);
+      color: var(--mocha);
+      margin-top: 0.5rem;
+      text-shadow: 0 2px 10px rgba(212, 175, 55, 0.22);
+    }
+
+    .hero-title-am {
+      font-size: clamp(1.7rem, 5.5vw, 2.4rem);
+      font-weight: 700;
+      color: var(--mocha-deep);
+      margin-top: 0.65rem;
+    }
+
+    .hero-title-en {
+      font-size: clamp(0.95rem, 2.8vw, 1.15rem);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      font-weight: 600;
+      margin-top: 0.25rem;
+    }
+
+    .hero-tagline {
+      margin-top: 0.9rem;
+    }
+
+    .hero-tagline .am {
+      font-size: 1rem;
+      color: var(--mocha-soft);
+    }
+
+    .hero-tagline .en {
+      font-size: 1rem;
+      color: var(--mocha-soft);
+      font-style: italic;
+    }
+
+    /* Arched Antique-Gold Photo Frame with Ken Burns Zoom */
+    .arch-frame-container {
+      margin: 2rem auto 0.75rem;
+      width: min(100%, 290px);
+      padding: 8px;
+      border-radius: 999px 999px 18px 18px;
+      border: 2px solid var(--gold);
+      background: linear-gradient(145deg, var(--gold-soft), var(--gold));
+      box-shadow: 0 18px 40px rgba(51, 35, 29, 0.24);
+    }
+
+    .arch-frame-inner {
+      border-radius: 999px 999px 12px 12px;
+      overflow: hidden;
+      aspect-ratio: 3 / 4;
+      background: var(--mocha-deep);
+      position: relative;
+    }
+
+    .hero-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      animation: kenBurnsSlow 18s ease-in-out infinite alternate;
+    }
+
+    @keyframes kenBurnsSlow {
+      0% { transform: scale(1) translateY(0); }
+      100% { transform: scale(1.08) translateY(-1.5%); }
+    }
+
+    .photo-caption {
+      margin-top: 0.85rem;
+      color: var(--mocha-soft);
+    }
+
+    .photo-caption .am {
+      font-size: 0.95rem;
+    }
+
+    .photo-caption .en {
+      font-size: 0.95rem;
+      font-style: italic;
+    }
+
+    /* Bilingual Message Block */
+    .message-block {
+      margin: 2rem auto 0;
+      max-width: 560px;
+    }
+
+    .message-block p {
+      margin-bottom: 0.9rem;
+    }
+
+    .message-am {
+      font-family: var(--font-am-serif);
+      font-size: clamp(1rem, 3.2vw, 1.12rem);
+      color: var(--mocha-deep);
+      line-height: 1.9;
+    }
+
+    .message-en {
+      font-family: var(--font-en);
+      font-size: clamp(1.05rem, 3vw, 1.18rem);
+      color: var(--mocha-soft);
+      line-height: 1.7;
+      margin-top: 1.25rem;
+    }
+
+    /* Honoree Highlight Banner */
+    .honoree-box {
+      margin: 2rem auto 0;
+      padding: 1.15rem 1.5rem;
+      border-top: 1px solid rgba(212, 175, 55, 0.45);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.45);
+      max-width: 420px;
+    }
+
+    .honoree-box .am {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--mocha);
+    }
+
+    .honoree-box .en {
+      font-size: 1.05rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--mocha-soft);
+      margin-top: 0.2rem;
+    }
+
+    /* ==========================================================================
+       5. DARK MOCHA SECTIONS — Countdown Timer & Footer
+       ========================================================================== */
+    .mocha-section {
+      margin-top: 2rem;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(118, 84, 64, 0.35), transparent 70%),
+        linear-gradient(160deg, var(--mocha) 0%, var(--mocha-deep) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      box-shadow: var(--shadow-luxury);
+    }
+
+    .section-heading .am {
+      font-size: clamp(1.25rem, 4vw, 1.6rem);
+      color: var(--gold-soft);
+      font-weight: 600;
+    }
+
+    .section-heading .en {
+      font-size: 0.9rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--nude-light);
+      margin-top: 0.2rem;
+    }
+
+    .countdown-sub {
+      margin-top: 0.65rem;
+      color: var(--nude-dark);
+      font-size: 0.95rem;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin: 1.75rem auto 0;
+      max-width: 520px;
+    }
+
+    @media (min-width: 520px) {
+      .countdown-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .countdown-box {
+      background: rgba(20, 48, 22, 0.85);
+      border: 1px solid rgba(226, 194, 117, 0.55);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 0.65rem;
+      box-shadow: inset 0 0 0 1px rgba(226, 194, 117, 0.14);
+    }
+
+    .countdown-num {
+      font-family: var(--font-en);
+      font-size: clamp(2rem, 6vw, 2.6rem);
+      font-weight: 700;
+      color: var(--ivory);
+      line-height: 1;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .countdown-num.tick {
+      transform: scale(1.08);
+      opacity: 0.85;
+    }
+
+    .countdown-label-am {
+      font-family: var(--font-am-sans);
+      font-size: 0.85rem;
+      color: var(--gold-soft);
+      margin-top: 0.45rem;
+      display: block;
+    }
+
+    .countdown-label-en {
+      font-family: var(--font-en);
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--nude-light);
+      display: block;
+    }
+
+    .celebration-banner {
+      display: none;
+      margin-top: 1.5rem;
+      padding: 1.25rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--gold);
+      background: rgba(212, 175, 55, 0.14);
+    }
+
+    .celebration-banner.active {
+      display: block;
+    }
+
+    /* ==========================================================================
+       6. EVENT DETAILS CARDS (Bilingual)
+       ========================================================================== */
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      margin-top: 2rem;
+    }
+
+    @media (min-width: 600px) {
+      .details-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .detail-card {
+      background: var(--ivory);
+      color: var(--mocha-deep);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--gold);
+      padding: 1.75rem 1.25rem;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .detail-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 42px rgba(24, 15, 11, 0.25);
+    }
+
+    .detail-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      margin: 0 auto 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--gold);
+      background: linear-gradient(135deg, rgba(232, 201, 130, 0.28), rgba(212, 175, 55, 0.1));
+      color: var(--mocha);
+    }
+
+    .detail-label-am {
+      font-family: var(--font-am-sans);
+      font-size: 0.9rem;
+      color: var(--mocha-soft);
+      font-weight: 600;
+      display: block;
+    }
+
+    .detail-label-en {
+      font-family: var(--font-en);
+      font-size: 0.8rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      display: block;
+      margin-bottom: 0.55rem;
+    }
+
+    .detail-value-am {
+      font-family: var(--font-am-serif);
+      font-size: 1.15rem;
+      color: var(--mocha-deep);
+      font-weight: 600;
+      display: block;
+    }
+
+    .detail-value-en {
+      font-family: var(--font-en);
+      font-size: 1.05rem;
+      color: var(--mocha-soft);
+      display: block;
+      margin-top: 0.2rem;
+    }
+
+    .detail-card .btn-gold {
+      margin-top: 1.1rem;
+      padding: 0.65rem 1.45rem;
+    }
+
+    .detail-card .btn-gold .am {
+      font-size: 0.88rem;
+    }
+
+    .detail-card .btn-gold .en {
+      font-size: 0.72rem;
+    }
+
+    /* Footer */
+    .footer-thanks-am {
+      font-size: clamp(1.3rem, 4vw, 1.65rem);
+      color: var(--gold-soft);
+      margin-top: 0.9rem;
+    }
+
+    .footer-thanks-en {
+      font-size: 1.1rem;
+      color: var(--nude-light);
+      font-style: italic;
+      margin-top: 0.25rem;
+    }
+
+    .footer-event-am {
+      font-size: 1.1rem;
+      color: var(--ivory);
+      font-weight: 600;
+    }
+
+    .footer-event-en {
+      font-size: 0.85rem;
+      color: var(--nude-dark);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-top: 0.15rem;
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Floating Optional Music Control */
+    .music-toggle {
+      position: fixed;
+      right: 1.15rem;
+      bottom: 1.15rem;
+      z-index: 60;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 1px solid var(--gold-soft);
+      background: rgba(51, 35, 29, 0.92);
+      color: var(--gold-soft);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .music-toggle.available {
+      display: flex;
+    }
+
+    .music-toggle:hover {
+      transform: scale(1.08);
+      background: var(--mocha);
+    }
+
+    .music-toggle.playing svg {
+      animation: spinSlow 6s linear infinite;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating Gold Dust Particle Canvas -->
+  <canvas id="gold-dust-canvas" aria-hidden="true"></canvas>
+
+  <!-- Interactive Moving Seregela (ሰረገላ) Procession Layer -->
+  <div id="seregela-layer" aria-label="Interactive Seregela procession background" title="Tap to nudge the Seregela procession">
+    <div id="seregela-track" class="seregela-track">
+      <div class="seregela-caravan row-1" data-speed="24" data-base-y="10%"></div>
+      <div class="seregela-caravan row-2" data-speed="17" data-base-y="46%"></div>
+      <div class="seregela-caravan row-3" data-speed="21" data-base-y="77%"></div>
+    </div>
+  </div>
+  <div class="seregela-scrim" aria-hidden="true"></div>
+  <div id="seregela-toast" class="seregela-toast" role="status" aria-live="polite">
+    ሰረገላ • Seregela Procession Boosted
+  </div>
+
+  <!-- Optional Background Audio (off by default, hidden if musicFile is empty or missing) -->
+  <audio id="bg-music" loop preload="none"></audio>
+  <button
+    type="button"
+    id="music-toggle"
+    class="music-toggle"
+    aria-label="Toggle background music"
+    title="Play / Pause Music"
+  >
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M9 18V5l12-2v13"></path>
+      <circle cx="6" cy="18" r="3"></circle>
+      <circle cx="18" cy="16" r="3"></circle>
+    </svg>
+  </button>
+
+  <!-- ========================================================================
+       STAGE 1: Deep-Mocha Intro Screen
+       ======================================================================== -->
+  <section id="stage-intro" class="stage-overlay" aria-label="Invitation Intro">
+    <div class="intro-card">
+      <div class="tibeb-border top" aria-hidden="true"></div>
+      <div class="crest-wrap" aria-hidden="true">
+        <svg class="crest-svg" viewBox="0 0 100 100" fill="none">
+          <path d="M50 86C50 86 14 63 14 35C14 21 25 12 37 12C43 12 48 15 50 20C52 15 57 12 63 12C75 12 86 21 86 35C86 63 50 86 50 86Z" stroke="#C89B3C" stroke-width="2.2" fill="rgba(30,70,32,0.08)" />
+          <path d="M50 78C50 78 21 58 21 35C21 25 29 19 37 19C43 19 47 22 50 27C53 22 57 19 63 19C71 19 79 25 79 35C79 58 50 78 50 78Z" stroke="#7A1E1E" stroke-width="1" stroke-dasharray="2 2" />
+        </svg>
+        <span class="crest-letter" data-config="monogramLetter" style="color: var(--mocha-deep);">R</span>
+      </div>
+
+      <p class="intro-welcome-am am" data-config="welcomeMessageAm"></p>
+      <p class="intro-welcome-en en" data-config="welcomeMessageEn"></p>
+
+      <h1 class="intro-event-am am" data-config="eventTitleAm"></h1>
+      <p class="intro-event-en en" data-config="eventTitleEn"></p>
+
+      <div class="gold-divider" aria-hidden="true">
+        <span class="gold-divider-diamond"></span>
+      </div>
+
+      <div class="intro-cta">
+        <button type="button" id="btn-open-intro" class="btn-gold">
+          <span class="am">ግብዣውን ይክፈቱ</span>
+          <span class="en">Open Invitation</span>
+        </button>
+      </div>
+      <div class="tibeb-border bottom" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       STAGE 2: Realistic 3D Nude-Paper Envelope with Antique-Gold Wax Seal
+       ======================================================================== -->
+  <section id="stage-envelope" class="stage-overlay envelope-stage hidden" aria-label="Envelope Opening">
+    <div id="envelope-wrapper" class="envelope-wrapper" role="button" tabindex="0" aria-label="Tap to break the wax seal and open the invitation">
+      <div class="envelope-glow" aria-hidden="true"></div>
+      <div class="envelope">
+        <div class="envelope-card">
+          <div class="tibeb-border-thin" aria-hidden="true"></div>
+          <div class="crest-wrap" style="transform: scale(0.75);" aria-hidden="true">
+            <svg class="crest-svg" viewBox="0 0 100 100" fill="none">
+              <path d="M50 86C50 86 14 63 14 35C14 21 25 12 37 12C43 12 48 15 50 20C52 15 57 12 63 12C75 12 86 21 86 35C86 63 50 86 50 86Z" stroke="#C89B3C" stroke-width="2.5" />
+            </svg>
+            <span class="crest-letter" data-config="monogramLetter" style="color: var(--mocha-deep);">R</span>
+          </div>
+          <span class="env-card-am am" data-config="eventTitleAm"></span>
+          <span class="env-card-en en" data-config="eventTitleEn"></span>
+        </div>
+        <div class="envelope-pocket" aria-hidden="true"></div>
+        <div class="envelope-flap" aria-hidden="true"></div>
+        <div class="wax-seal" aria-hidden="true">
+          <span class="wax-seal-letter" data-config="monogramLetter">R</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="envelope-hint">
+      <span class="am">ፖስታውን ለመክፈት ማኅተሙን ይንኩ</span>
+      <span class="en">Tap the wax seal to open the envelope</span>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       STAGE 3: Full Main Invitation Reveal
+       ======================================================================== -->
+  <main id="main-invitation" class="main-invitation">
+    <div class="container">
+
+      <!-- Main Ivory Invitation Sheet -->
+      <article class="invitation-sheet reveal">
+        <div class="tibeb-border top" aria-hidden="true"></div>
+        <div class="sheet-content">
+          <div class="crest-wrap" aria-hidden="true">
+            <svg class="crest-svg" viewBox="0 0 100 100" fill="none">
+              <path d="M50 86C50 86 14 63 14 35C14 21 25 12 37 12C43 12 48 15 50 20C52 15 57 12 63 12C75 12 86 21 86 35C86 63 50 86 50 86Z" stroke="#C89B3C" stroke-width="2.2" fill="rgba(30,70,32,0.06)" />
+              <path d="M50 78C50 78 21 58 21 35C21 25 29 19 37 19C43 19 47 22 50 27C53 22 57 19 63 19C71 19 79 25 79 35C79 58 50 78 50 78Z" stroke="#7A1E1E" stroke-width="1" />
+            </svg>
+            <span class="crest-letter" data-config="monogramLetter" style="color: var(--mocha-deep);">R</span>
+          </div>
+
+          <h3 class="hero-title-am am" data-config="eventTitleAm"></h3>
+          <p class="hero-title-en en" data-config="eventTitleEn"></p>
+
+          <div class="hero-tagline">
+            <span class="am" data-config="taglineAm"></span>
+            <span class="en" data-config="taglineEn"></span>
+          </div>
+
+          <!-- Arched Antique-Gold Photo Frame -->
+          <div class="arch-frame-container">
+            <div class="arch-frame-inner">
+              <img
+                id="hero-photo"
+                class="hero-photo"
+                src=""
+                alt="Ruth Debebe wearing Habesha Kemis"
+                loading="eager"
+              />
+            </div>
+          </div>
+
+          <div class="photo-caption">
+            <span class="am" data-config="photoCaptionAm"></span>
+            <span class="en" data-config="photoCaptionEn"></span>
+          </div>
+
+          <div class="gold-divider" aria-hidden="true">
+            <span class="gold-divider-diamond"></span>
+          </div>
+
+          <!-- Honoree Name -->
+          <div class="honoree-box">
+            <span class="am">ሩት ደበበ</span>
+            <span class="en">Ruth Debebe</span>
+          </div>
+
+          <!-- Bilingual Invitation Message -->
+          <div class="message-block">
+            <div id="message-am-container" class="message-am"></div>
+            <div id="message-en-container" class="message-en"></div>
+          </div>
+        </div>
+        <div class="tibeb-border bottom" aria-hidden="true"></div>
+      </article>
+
+      <!-- Live Countdown Section (Ethiopian Local Time / EAT UTC+3) -->
+      <section class="mocha-section reveal" aria-label="Event Countdown">
+        <div class="section-heading">
+          <span class="am">እስከ ሽምግልናችን ቀን ድረስ</span>
+          <span class="en">Counting Down to the Shimglna</span>
+        </div>
+        <p class="countdown-sub">
+          <span class="am" data-config="dateDisplayAm"></span>
+          <span class="en" data-config="dateDisplayEn"></span>
+        </p>
+
+        <div class="gold-divider" aria-hidden="true">
+          <span class="gold-divider-diamond"></span>
+        </div>
+
+        <div id="countdown-grid" class="countdown-grid">
+          <div class="countdown-box">
+            <span id="cd-days" class="countdown-num">00</span>
+            <span class="countdown-label-am">ቀናት</span>
+            <span class="countdown-label-en">Days</span>
+          </div>
+          <div class="countdown-box">
+            <span id="cd-hours" class="countdown-num">00</span>
+            <span class="countdown-label-am">ሰዓታት</span>
+            <span class="countdown-label-en">Hours</span>
+          </div>
+          <div class="countdown-box">
+            <span id="cd-minutes" class="countdown-num">00</span>
+            <span class="countdown-label-am">ደቂቃዎች</span>
+            <span class="countdown-label-en">Minutes</span>
+          </div>
+          <div class="countdown-box">
+            <span id="cd-seconds" class="countdown-num">00</span>
+            <span class="countdown-label-am">ሰከንዶች</span>
+            <span class="countdown-label-en">Seconds</span>
+          </div>
+        </div>
+
+        <div id="celebration-banner" class="celebration-banner">
+          <span class="am" style="font-size: 1.2rem; color: var(--gold-soft);" data-config="celebrationMessageAm"></span>
+          <span class="en" style="font-size: 1.05rem; color: var(--ivory); margin-top: 0.25rem;" data-config="celebrationMessageEn"></span>
+        </div>
+      </section>
+
+      <!-- Event Details Cards -->
+      <section class="details-grid" aria-label="Event Details">
+        <!-- Date Card -->
+        <div class="detail-card reveal">
+          <div class="detail-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+          </div>
+          <span class="detail-label-am">ቀን</span>
+          <span class="detail-label-en">Date</span>
+          <span class="detail-value-am" data-config="dateDisplayAm"></span>
+          <span class="detail-value-en" data-config="dateDisplayEn"></span>
+        </div>
+
+        <!-- Time Card -->
+        <div class="detail-card reveal">
+          <div class="detail-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+          </div>
+          <span class="detail-label-am">ሰዓት</span>
+          <span class="detail-label-en">Time</span>
+          <span class="detail-value-am" data-config="timeDisplayAm"></span>
+          <span class="detail-value-en" data-config="timeDisplayEn"></span>
+        </div>
+
+        <!-- Location Card -->
+        <div class="detail-card reveal">
+          <div class="detail-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+          </div>
+          <span class="detail-label-am">ቦታ</span>
+          <span class="detail-label-en">Location</span>
+          <span class="detail-value-am" data-config="venueAm"></span>
+          <span class="detail-value-en" data-config="venueEn"></span>
+          <span class="detail-value-am" style="font-size: 0.95rem; font-weight: 400; margin-top: 0.25rem;" data-config="addressAm"></span>
+          <span class="detail-value-en" style="font-size: 0.9rem;" data-config="addressEn"></span>
+          <a id="map-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-gold">
+            <span class="am">ቦታውን ይመልከቱ</span>
+            <span class="en">View Location</span>
+          </a>
+        </div>
+
+        <!-- Ceremony Card -->
+        <div class="detail-card reveal">
+          <div class="detail-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+          </div>
+          <span class="detail-label-am">ሥነ ሥርዓት</span>
+          <span class="detail-label-en">Ceremony</span>
+          <span class="detail-value-am" data-config="ceremonyTitleAm"></span>
+          <span class="detail-value-en" data-config="ceremonyTitleEn"></span>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="mocha-section reveal">
+        <div class="crest-wrap" aria-hidden="true">
+          <svg class="crest-svg" viewBox="0 0 100 100" fill="none">
+            <path d="M50 86C50 86 14 63 14 35C14 21 25 12 37 12C43 12 48 15 50 20C52 15 57 12 63 12C75 12 86 21 86 35C86 63 50 86 50 86Z" stroke="#D4AF37" stroke-width="2.2" fill="rgba(212,175,55,0.08)" />
+          </svg>
+          <span class="crest-letter" data-config="monogramLetter" style="color: var(--gold-soft);">R</span>
+        </div>
+
+        <p class="footer-thanks-am am" data-config="footerThanksAm"></p>
+        <p class="footer-thanks-en en" data-config="footerThanksEn"></p>
+
+        <div class="gold-divider" aria-hidden="true">
+          <span class="gold-divider-diamond"></span>
+        </div>
+
+        <p class="footer-event-am am" data-config="eventTitleAm"></p>
+        <p class="footer-event-en en" data-config="eventTitleEn"></p>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    /* ==========================================================================
+       CONFIGURATION — Edit every event detail in this single object
+       ========================================================================== */
+    const CONFIG = {
+      eventTitleAm: 'የሩት ሽምግልና',
+      eventTitleEn: "Ruth's Shimglna",
+
+      welcomeMessageAm: 'እንኳን በደህና መጡ',
+      welcomeMessageEn: 'With Warmth & Joy, We Welcome You',
+
+      taglineAm: 'በባህላችንና በወጋችን መሰረት የተዘጋጀ የሽምግልና ፕሮግራም',
+      taglineEn: "An invite to Ruth's traditional betrothal ceremony",
+
+      invitationMessageAm: `በፍቅርና በአክብሮት እንዲገኙልን በደስታ እንጋብዝዎታለን።
+
+ለውድ ልጃችን ሩት ደበበ በሚዘጋጀው የሽምግልና ሥነ ሥርዓት ላይ ተገኝተው ይህን ፕሮግራም እንድትታደሙ ከልብ በመነጨ አክብሮት እንጋብዛለን።`,
+
+      invitationMessageEn: `With love, warmth, and deep respect, we joyfully invite you to join us.
+
+We would be truly honored by your presence, blessings, and heartfelt wishes as we gather to celebrate the traditional Shimglna ceremony of our beloved daughter, Ruth Debebe.`,
+
+      // Target date in ISO format with +03:00 (East Africa Time / Addis Ababa)
+      // ጥር 8፣ 2019 ዓ.ም. = January 16, 2027 at 7:00 AM EAT
+      eventDateTime: '2027-01-16T07:00:00+03:00',
+
+      dateDisplayAm: 'ጥር 8፣ 2019 ዓ.ም.',
+      dateDisplayEn: 'January 16, 2027',
+
+      timeDisplayAm: '7:00 EAT',
+      timeDisplayEn: '7:00 EAT',
+
+      venueAm: 'አቃቂ ቃሊቲ',
+      venueEn: 'Akaki Kality',
+
+      addressAm: 'አዲስ አበባ፣ ኢትዮጵያ',
+      addressEn: 'Addis Ababa, Ethiopia',
+
+      // Exact Google Maps location link
+      mapUrl: 'https://maps.google.com/maps?q=8.909126,38.773465&ll=8.909126,38.773465&z=16',
+
+      ceremonyTitleAm: 'የሽምግልና ሥነ ሥርዓት',
+      ceremonyTitleEn: 'Traditional Shimglna Ceremony',
+
+      celebrationMessageAm: 'በጉጉት የምንጠብቀው የሩት ሽምግልና ቀን ደርሷል',
+      celebrationMessageEn: "The eagerly awaited day of Ruth's traditional betrothal ceremony has arrived.",
+
+      monogramLetter: 'R',
+      scriptName: 'Ruth',
+
+      // Replace with 'images/habesha-kemis.jpg' when deploying your own photo
+      photoUrl: 'https://placehold.co/600x800/1E4620/E2C275?text=Ruth+Debebe%0AHabesha+Kemis',
+      photoCaptionAm: 'ሩት ደበበ — የሽምግልና ሥነ ሥርዓት',
+      photoCaptionEn: 'Ruth Debebe',
+
+      footerThanksAm: 'ከልብ እናመሰግናለን',
+      footerThanksEn: 'Thank you very much',
+
+      // Set to 'audio/background-music.mp3' when you add your own licensed audio file
+      musicFile: ''
+    };
+
+    /* ==========================================================================
+       1. APPLY CONFIG TO DOM
+       ========================================================================== */
+    function applyConfig() {
+      document.querySelectorAll('[data-config]').forEach((el) => {
+        const key = el.getAttribute('data-config');
+        if (Object.prototype.hasOwnProperty.call(CONFIG, key)) {
+          el.textContent = CONFIG[key];
+        }
+      });
+
+      // Multi-paragraph bilingual messages
+      const amBox = document.getElementById('message-am-container');
+      CONFIG.invitationMessageAm.split(/\n\s*\n/).forEach((paragraph) => {
+        const p = document.createElement('p');
+        p.textContent = paragraph.trim();
+        amBox.appendChild(p);
+      });
+
+      const enBox = document.getElementById('message-en-container');
+      CONFIG.invitationMessageEn.split(/\n\s*\n/).forEach((paragraph) => {
+        const p = document.createElement('p');
+        p.textContent = paragraph.trim();
+        enBox.appendChild(p);
+      });
+
+      // Hero photo with graceful fallback
+      const photoEl = document.getElementById('hero-photo');
+      photoEl.src = CONFIG.photoUrl;
+      photoEl.onerror = () => {
+        photoEl.src = 'https://placehold.co/600x800/493329/E8C982?text=Ruth+Debebe';
+      };
+
+      // Google Maps button link
+      const mapLink = document.getElementById('map-link');
+      mapLink.href = CONFIG.mapUrl;
+
+      // Optional background music setup
+      setupMusic();
+    }
+
+    /* ==========================================================================
+       2. OPTIONAL BACKGROUND MUSIC (off by default, auto-hides if empty/missing)
+       ========================================================================== */
+    function setupMusic() {
+      if (!CONFIG.musicFile) return;
+
+      const audio = document.getElementById('bg-music');
+      const toggle = document.getElementById('music-toggle');
+      audio.src = CONFIG.musicFile;
+
+      audio.addEventListener('error', () => {
+        toggle.classList.remove('available');
+      });
+
+      toggle.classList.add('available');
+      toggle.addEventListener('click', () => {
+        if (audio.paused) {
+          audio.play().then(() => {
+            toggle.classList.add('playing');
+          }).catch(() => {});
+        } else {
+          audio.pause();
+          toggle.classList.remove('playing');
+        }
+      });
+    }
+
+    /* ==========================================================================
+       3. CINEMATIC 3-STAGE OPENING
+       ========================================================================== */
+    function setupStages() {
+      const stageIntro = document.getElementById('stage-intro');
+      const stageEnvelope = document.getElementById('stage-envelope');
+      const envelopeWrapper = document.getElementById('envelope-wrapper');
+      const mainInvitation = document.getElementById('main-invitation');
+      const btnOpenIntro = document.getElementById('btn-open-intro');
+
+      // Stage 1 -> Stage 2
+      btnOpenIntro.addEventListener('click', () => {
+        stageIntro.classList.add('hidden');
+        stageEnvelope.classList.remove('hidden');
+      });
+
+      // Stage 2 -> Stage 3
+      let envelopeOpened = false;
+      function openEnvelope() {
+        if (envelopeOpened) return;
+        envelopeOpened = true;
+        envelopeWrapper.classList.add('opened');
+
+        setTimeout(() => {
+          stageEnvelope.classList.add('hidden');
+          mainInvitation.classList.add('visible');
+          triggerVisibleReveals();
+        }, 1650);
+      }
+
+      envelopeWrapper.addEventListener('click', openEnvelope);
+      envelopeWrapper.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openEnvelope();
+        }
+      });
+    }
+
+    /* ==========================================================================
+       4. LIVE COUNTDOWN TIMER (East Africa Time, UTC+3)
+       ========================================================================== */
+    function startCountdown() {
+      const targetTime = new Date(CONFIG.eventDateTime).getTime();
+      const daysEl = document.getElementById('cd-days');
+      const hoursEl = document.getElementById('cd-hours');
+      const minsEl = document.getElementById('cd-minutes');
+      const secsEl = document.getElementById('cd-seconds');
+      const gridEl = document.getElementById('countdown-grid');
+      const bannerEl = document.getElementById('celebration-banner');
+
+      function updateDigit(el, value) {
+        const formatted = String(value).padStart(2, '0');
+        if (el.textContent !== formatted) {
+          el.textContent = formatted;
+          el.classList.add('tick');
+          setTimeout(() => el.classList.remove('tick'), 220);
+        }
+      }
+
+      function tick() {
+        const now = Date.now();
+        const diff = targetTime - now;
+
+        if (diff <= 0) {
+          gridEl.style.display = 'none';
+          bannerEl.classList.add('active');
+          return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        updateDigit(daysEl, days);
+        updateDigit(hoursEl, hours);
+        updateDigit(minsEl, minutes);
+        updateDigit(secsEl, seconds);
+      }
+
+      tick();
+      setInterval(tick, 1000);
+    }
+
+    /* ==========================================================================
+       5. SCROLL-REVEAL ANIMATIONS
+       ========================================================================== */
+    let observer;
+    function setupScrollReveal() {
+      const reveals = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        reveals.forEach((el) => el.classList.add('in-view'));
+        return;
+      }
+
+      observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+
+      reveals.forEach((el) => observer.observe(el));
+    }
+
+    function triggerVisibleReveals() {
+      document.querySelectorAll('.reveal').forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.95) {
+          el.classList.add('in-view');
+        }
+      });
+    }
+
+    /* ==========================================================================
+       6. FLOATING GOLD DUST PARTICLES
+       ========================================================================== */
+    function initGoldDust() {
+      const canvas = document.getElementById('gold-dust-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const particleCount = prefersReduced ? 12 : 46;
+      const particles = Array.from({ length: particleCount }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 2.2 + 0.8,
+        speedY: Math.random() * 0.35 + 0.1,
+        driftX: (Math.random() - 0.5) * 0.25,
+        alpha: Math.random() * 0.6 + 0.22
+      }));
+
+      window.__spawnSparkles = function (originX, originY) {
+        for (let i = 0; i < 14; i++) {
+          const angle = (Math.PI * 2 * i) / 14;
+          const speed = 1.2 + Math.random() * 2.2;
+          particles.push({
+            x: originX,
+            y: originY,
+            r: Math.random() * 2.6 + 1.2,
+            speedY: Math.sin(angle) * speed - 0.6,
+            driftX: Math.cos(angle) * speed,
+            alpha: 0.95,
+            burst: true
+          });
+        }
+      };
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(226, 194, 117, ${p.alpha})`;
+          ctx.fill();
+
+          if (!prefersReduced) {
+            p.y -= p.speedY;
+            p.x += p.driftX;
+            if (p.burst) {
+              p.alpha -= 0.022;
+              if (p.alpha <= 0) {
+                particles.splice(i, 1);
+                continue;
+              }
+            } else {
+              if (p.y < -6) {
+                p.y = height + 6;
+                p.x = Math.random() * width;
+              }
+              if (p.x < -6) p.x = width + 6;
+              if (p.x > width + 6) p.x = -6;
+            }
+          }
+        }
+
+        if (!prefersReduced) {
+          requestAnimationFrame(draw);
+        }
+      }
+
+      draw();
+    }
+
+    /* ==========================================================================
+       7. INTERACTIVE MOVING SEREGELA (ሰረገላ) PROCESSION
+       ========================================================================== */
+    function initSeregela() {
+      const layer = document.getElementById('seregela-layer');
+      const track = document.getElementById('seregela-track');
+      const toast = document.getElementById('seregela-toast');
+      const caravans = Array.from(document.querySelectorAll('.seregela-caravan'));
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const seregelaSvg = `
+        <svg viewBox="0 0 240 120" width="240" height="120" fill="none" aria-hidden="true">
+          <!-- Canopy Arch & Saba Tilet Trim -->
+          <path d="M52 68 C52 28, 168 28, 168 68 Z" fill="rgba(251,247,238,0.18)" stroke="#E2C275" stroke-width="2.4"/>
+          <path d="M62 66 C62 38, 158 38, 158 66" stroke="#7A1E1E" stroke-width="2" stroke-dasharray="6 4"/>
+          <!-- Finial Crosslet -->
+          <path d="M110 14v18M102 22h16" stroke="#E2C275" stroke-width="2.4" stroke-linecap="round"/>
+          <!-- Decorative Tassels -->
+          <line x1="68" y1="68" x2="68" y2="80" stroke="#E2C275" stroke-width="1.6"/>
+          <line x1="110" y1="68" x2="110" y2="82" stroke="#7A1E1E" stroke-width="1.8"/>
+          <line x1="152" y1="68" x2="152" y2="80" stroke="#E2C275" stroke-width="1.6"/>
+          <!-- Carriage Body -->
+          <rect x="46" y="68" width="128" height="22" rx="6" fill="rgba(20,48,22,0.72)" stroke="#E2C275" stroke-width="2.2"/>
+          <path d="M54 79h112" stroke="#7A1E1E" stroke-width="2" stroke-dasharray="10 6"/>
+          <!-- Shaft & Procession Guide -->
+          <path d="M174 82 L224 76" stroke="#E2C275" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="226" cy="76" r="4" fill="#E2C275"/>
+          <!-- Wheels -->
+          <g class="seregela-wheel">
+            <circle cx="78" cy="96" r="15" stroke="#E2C275" stroke-width="2.4" fill="rgba(20,48,22,0.45)"/>
+            <path d="M78 81v30M63 96h30M67 85l22 22M89 85L67 107" stroke="#E2C275" stroke-width="1.4"/>
+          </g>
+          <g class="seregela-wheel">
+            <circle cx="146" cy="96" r="15" stroke="#E2C275" stroke-width="2.4" fill="rgba(20,48,22,0.45)"/>
+            <path d="M146 81v30M131 96h30M135 85l22 22M157 85L135 107" stroke="#E2C275" stroke-width="1.4"/>
+          </g>
+        </svg>
+      `;
+
+      const states = caravans.map((el, idx) => {
+        el.innerHTML = seregelaSvg;
+        const width = window.innerWidth || 1024;
+        return {
+          el,
+          x: (idx * width * 0.42) - 180,
+          speed: Number(el.dataset.speed) || 20,
+          boost: 1
+        };
+      });
+
+      let boostTimer = null;
+      let toastTimer = null;
+
+      function triggerBoost(clientX, clientY) {
+        states.forEach((s) => {
+          s.boost = 3.2;
+          s.el.classList.add('boosted');
+        });
+        if (typeof window.__spawnSparkles === 'function') {
+          window.__spawnSparkles(clientX || window.innerWidth / 2, clientY || window.innerHeight / 2);
+        }
+        if (toast) {
+          toast.classList.add('show');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+        }
+        clearTimeout(boostTimer);
+        boostTimer = setTimeout(() => {
+          states.forEach((s) => {
+            s.boost = 1;
+            s.el.classList.remove('boosted');
+          });
+        }, 2200);
+      }
+
+      layer.addEventListener('click', (e) => {
+        triggerBoost(e.clientX, e.clientY);
+      });
+
+      // Subtle parallax tilt on pointer / touch drag
+      let pointerActive = false;
+      function updateParallax(xRatio, yRatio) {
+        const tx = (xRatio - 0.5) * -26;
+        const ty = (yRatio - 0.5) * -18;
+        track.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0)`;
+      }
+
+      window.addEventListener('pointermove', (e) => {
+        if (prefersReduced) return;
+        updateParallax(e.clientX / window.innerWidth, e.clientY / window.innerHeight);
+      }, { passive: true });
+
+      layer.addEventListener('touchstart', () => { pointerActive = true; }, { passive: true });
+      layer.addEventListener('touchmove', (e) => {
+        if (prefersReduced || !pointerActive || !e.touches.length) return;
+        const t = e.touches[0];
+        updateParallax(t.clientX / window.innerWidth, t.clientY / window.innerHeight);
+      }, { passive: true });
+      layer.addEventListener('touchend', () => { pointerActive = false; }, { passive: true });
+
+      if (prefersReduced) {
+        states.forEach((s) => {
+          s.el.style.transform = `translate3d(${s.x}px, 0, 0)`;
+        });
+        return;
+      }
+
+      let lastTime = performance.now();
+      function animate(now) {
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+        const vw = window.innerWidth || 1024;
+
+        states.forEach((s) => {
+          s.x += s.speed * s.boost * dt;
+          if (s.x > vw + 60) {
+            s.x = -260;
+          }
+          s.el.style.transform = `translate3d(${s.x.toFixed(1)}px, 0, 0)`;
+        });
+
+        requestAnimationFrame(animate);
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    /* ==========================================================================
+       INITIALIZE
+       ========================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      applyConfig();
+      setupStages();
+      startCountdown();
+      setupScrollReveal();
+      initGoldDust();
+      initSeregela();
+    });
+  </script>
+</body>
+</html>
